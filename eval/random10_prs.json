@@ -1,0 +1,381 @@
+{
+  "seed": 9913,
+  "pool_range": [
+    10101,
+    10148
+  ],
+  "pool_size": 36,
+  "picked_numbers": [
+    10101,
+    10103,
+    10106,
+    10114,
+    10116,
+    10123,
+    10125,
+    10137,
+    10143,
+    10144
+  ],
+  "records": [
+    {
+      "number": 10101,
+      "url": "https://github.com/apache/opendal/pull/10101",
+      "state": "open",
+      "created_at": "2026-12-25T04:56:25Z",
+      "title": "fix(services/webdav): keep the target directory when copying or renaming a file onto it",
+      "body_head": "# Which issue does this PR close?\n\nCloses #10100.\n\n# Rationale for this change\n\nWebDAV can replace an existing directory and delete all its children when a caller copies or renames a file onto its name without the trailing slash. OpenDAL reports success.\n\n# What changes are included in this PR?\n\nCheck the destination after preparing its parent. Reject collections before sending COPY or MOVE. Creat",
+      "files_summary": [
+        "rust/opendal/tests/behavior/async_copy.rs (+34/-1)",
+        "rust/opendal/tests/behavior/async_rename.rs (+34/-1)",
+        "rust/services/webdav/src/core.rs (+17/-0)",
+        "rust/services/webdav/src/docs.md (+6/-0)"
+      ],
+      "files_count": 4,
+      "live_github_labels": [
+        "releases-note/fix",
+        "services/webdav",
+        "size:M"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "core",
+          "services/webdav"
+        ],
+        "breaking_change": false,
+        "size": "size:M"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.7308953404426575,
+        "components": [
+          "services/webdav"
+        ]
+      }
+    },
+    {
+      "number": 10103,
+      "url": "https://github.com/apache/opendal/pull/10103",
+      "state": "closed",
+      "created_at": "2026-12-25T04:56:34Z",
+      "title": "fix(services/fs): prevent data loss and duplication on append retries",
+      "body_head": "# Which issue does this PR close?\n\nCloses #10102.\n\n# Rationale for this change\n\nTokio can report a file write error on the next operation. Retrying that operation can hide lost bytes. Retrying a partially written append can store its prefix twice.\n\n# What changes are included in this PR?\n\nThe fs append writer flushes each submitted buffer and makes write errors permanent. It rejects further writes",
+      "files_summary": [
+        "rust/services/fs/src/docs.md (+4/-0)",
+        "rust/services/fs/src/writer.rs (+151/-27)"
+      ],
+      "files_count": 2,
+      "live_github_labels": [
+        "releases-note/fix",
+        "services/fs",
+        "size:L"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/fs"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.8232659101486206,
+        "components": [
+          "services/fs"
+        ]
+      }
+    },
+    {
+      "number": 10106,
+      "url": "https://github.com/apache/opendal/pull/10106",
+      "state": "closed",
+      "created_at": "2026-12-25T05:24:11Z",
+      "title": "fix(bindings/swift): expose batch deletion through blockingDeleter()",
+      "body_head": "# Which issue does this PR close?\n\nRefs #2476\n\n# Rationale for this change\n\nSwift callers currently have to call `blockingDelete(_:)` for each path. A reusable deleter lets services batch those requests as paths arrive.\n\n# What changes are included in this PR?\n\nWrap the C deleter in `BlockingDeleter`, reuse the existing path validation, and add a README example and Memory tests for reuse, errors, ",
+      "files_summary": [
+        "bindings/swift/OpenDAL/Sources/OpenDAL/BlockingDeleter.swift (+52/-0)",
+        "bindings/swift/OpenDAL/Sources/OpenDAL/Operator.swift (+15/-1)",
+        "bindings/swift/OpenDAL/Tests/OpenDALTests/BlockingDeleterTests.swift (+89/-0)",
+        "bindings/swift/README.md (+17/-0)"
+      ],
+      "files_count": 4,
+      "live_github_labels": [
+        "bindings/swift",
+        "releases-note/feat",
+        "size:L"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/swift"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.6229612231254578,
+        "components": [
+          "bindings/swift"
+        ]
+      }
+    },
+    {
+      "number": 10114,
+      "url": "https://github.com/apache/opendal/pull/10114",
+      "state": "closed",
+      "created_at": "2026-12-25T06:41:46Z",
+      "title": "fix(bindings/swift): expose metadata from single-call writes",
+      "body_head": "# Which issue does this PR close?\n\nRefs #2476\n\n# Rationale for this change\n\nSwift callers who need metadata after `blockingWrite` have to issue a separate `stat`. If another writer replaces the file in between, that lookup can describe a different write.\n\n# What changes are included in this PR?\n\n`blockingWriteWithMetadata(_:to:)` returns the metadata from `opendal_operator_write_with_metadata`. Bo",
+      "files_summary": [
+        "bindings/swift/OpenDAL/Sources/OpenDAL/Operator.swift (+34/-16)",
+        "bindings/swift/OpenDAL/Tests/OpenDALTests/BlockingWriteTests.swift (+81/-0)",
+        "bindings/swift/README.md (+5/-2)"
+      ],
+      "files_count": 3,
+      "live_github_labels": [
+        "bindings/swift",
+        "releases-note/feat",
+        "size:L"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/swift"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.6039727926254272,
+        "components": [
+          "bindings/swift"
+        ]
+      }
+    },
+    {
+      "number": 10116,
+      "url": "https://github.com/apache/opendal/pull/10116",
+      "state": "closed",
+      "created_at": "2026-12-25T07:29:52Z",
+      "title": "fix(bindings/java): expose ifNotExists for conditional rename",
+      "body_head": "# Which issue does this PR close?\n\nRefs #9320\n\n# Rationale for this change\n\nA Java job that publishes `report.tmp` as `report.csv` may need to keep an earlier report. Checking the destination before calling `rename` leaves time for another writer to create it.\n\n# What changes are included in this PR?\n\nGenerate `RenameOptions` and its JNI converter from core. Both operators pass the condition to `r",
+      "files_summary": [
+        "bindings/java/src/async_operator.rs (+33/-3)",
+        "bindings/java/src/main/java/org/apache/opendal/AsyncOperator.java (+15/-0)",
+        "bindings/java/src/main/java/org/apache/opendal/Operator.java (+12/-0)",
+        "bindings/java/src/main/java/org/apache/opendal/RenameOptions.java (+46/-0)",
+        "bindings/java/src/operator.rs (+23/-2)",
+        "bindings/java/src/options.rs (+9/-0)",
+        "bindings/java/src/test/java/org/apache/opendal/test/RenameOptionsTest.java (+76/-0)",
+        "dev/src/generate/java.rs (+43/-4)",
+        "dev/src/generate/java/options_java.j2 (+1/-1)",
+        "website/docs/20-bindings/java/04-tasks.md (+14/-0)"
+      ],
+      "files_count": 10,
+      "live_github_labels": [
+        "bindings/java",
+        "releases-note/feat",
+        "size:L"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/java"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.7289102077484131,
+        "components": [
+          "bindings/java"
+        ]
+      }
+    },
+    {
+      "number": 10123,
+      "url": "https://github.com/apache/opendal/pull/10123",
+      "state": "closed",
+      "created_at": "2026-12-25T07:50:05Z",
+      "title": "fix(services/surrealdb): omit connection_string from SurrealdbCore debug output",
+      "body_head": "# Which issue does this PR close?\n\nN/A.\n\n# Rationale for this change\n\n`SurrealdbConfig`'s `Debug` implementation (`rust/services/surrealdb/src/config.rs`) already omits both `connection_string` and `password`, and `MongodbCore`'s `Debug` implementation (`rust/services/mongodb/src/core.rs`) omits `connection_string` because connection strings can contain embedded userinfo or query credentials.\n\nHow",
+      "files_summary": [
+        "rust/services/surrealdb/src/core.rs (+29/-1)"
+      ],
+      "files_count": 1,
+      "live_github_labels": [
+        "releases-note/fix",
+        "services/surrealdb",
+        "size:M"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/surrealdb"
+        ],
+        "breaking_change": false,
+        "size": "size:M"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.8627819418907166,
+        "components": [
+          "services/surrealdb"
+        ]
+      }
+    },
+    {
+      "number": 10125,
+      "url": "https://github.com/apache/opendal/pull/10125",
+      "state": "closed",
+      "created_at": "2026-12-25T08:05:32Z",
+      "title": "fix(bindings/java): expose restore with version and ifNotExists",
+      "body_head": "# Which issue does this PR close?\n\nRefs #9320\n\n# Rationale for this change\n\nJava already reports `restore`, `restoreWithVersion` and `restoreWithIfNotExists` on `Capability`. A recovery job needs a way to restore the version it picked without overwriting a file someone recreated in the meantime.\n\n# What changes are included in this PR?\n\nGenerate `RestoreOptions` and its JNI conversion from core. B",
+      "files_summary": [
+        "bindings/java/src/async_operator.rs (+37/-2)",
+        "bindings/java/src/lib.rs (+1/-1)",
+        "bindings/java/src/main/java/org/apache/opendal/AsyncOperator.java (+27/-0)",
+        "bindings/java/src/main/java/org/apache/opendal/Operator.java (+24/-0)",
+        "bindings/java/src/main/java/org/apache/opendal/RestoreOptions.java (+57/-0)",
+        "bindings/java/src/operator.rs (+22/-1)",
+        "bindings/java/src/options.rs (+10/-0)",
+        "bindings/java/src/test/java/org/apache/opendal/test/RestoreOptionsTest.java (+120/-0)",
+        "dev/src/generate/java.rs (+62/-2)",
+        "dev/src/generate/java/options_java.j2 (+1/-1)",
+        "website/docs/20-bindings/java/04-tasks.md (+22/-0)"
+      ],
+      "files_count": 11,
+      "live_github_labels": [
+        "bindings/java",
+        "releases-note/feat",
+        "size:L",
+        "website"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/java"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.6936891078948975,
+        "components": [
+          "bindings/java"
+        ]
+      }
+    },
+    {
+      "number": 10137,
+      "url": "https://github.com/apache/opendal/pull/10137",
+      "state": "open",
+      "created_at": "2026-12-25T08:27:34Z",
+      "title": "fix(bindings/swift): expose CopyOptions on blockingCopy and blockingCopier",
+      "body_head": "# Which issue does this PR close?\n\nRefs #9320\n\n# Rationale for this change\n\nA Swift caller archiving a report needs to avoid overwriting an existing destination. Both copy entry points currently use the default overwrite behavior. With `ifNotExists`, a service that supports conditional copy can enforce the condition during the copy.\n\n# What changes are included in this PR?\n\nGenerate all 14 `CopyOp",
+      "files_summary": [
+        "bindings/swift/OpenDAL/Sources/OpenDAL/CopyOptions.swift (+229/-0)",
+        "bindings/swift/OpenDAL/Sources/OpenDAL/Metadata.swift (+20/-1)",
+        "bindings/swift/OpenDAL/Sources/OpenDAL/Operator.swift (+87/-2)",
+        "bindings/swift/OpenDAL/Tests/OpenDALTests/BlockingCopierTests.swift (+64/-1)",
+        "bindings/swift/README.md (+14/-0)",
+        "dev/src/generate/c.rs (+1/-0)",
+        "dev/src/generate/c/swift_options.rs (+65/-0)"
+      ],
+      "files_count": 7,
+      "live_github_labels": [
+        "bindings/swift",
+        "releases-note/feat",
+        "size:L"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/swift"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.6275465488433838,
+        "components": [
+          "bindings/swift"
+        ]
+      }
+    },
+    {
+      "number": 10143,
+      "url": "https://github.com/apache/opendal/pull/10143",
+      "state": "closed",
+      "created_at": "2026-12-25T08:44:41Z",
+      "title": "feat(bindings/go): expose a read-only io/fs view of an operator",
+      "body_head": "# Which issue does this PR close?\n\nCloses https://github.com/apache/opendal/issues/10128\n\n# Rationale for this change\n\nGo callers can pass an operator to libraries such as `html/template` through `io/fs` without writing their own directory traversal and error translation.\n\n# What changes are included in this PR?\n\n`op.FS(ctx)` returns an `fs.FS` that implements `fs.StatFS` and `fs.ReadDirFS`. Regul",
+      "files_summary": [
+        "bindings/go/fs.go (+278/-0)",
+        "bindings/go/fs_test.go (+185/-0)",
+        "website/docs/20-bindings/go/04-tasks.md (+36/-0)"
+      ],
+      "files_count": 3,
+      "live_github_labels": [
+        "bindings/go",
+        "releases-note/feat",
+        "size:L",
+        "website"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/go"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
+      },
+      "pred_minijev_68m": {
+        "category": "feat",
+        "confidence": 0.8348466157913208,
+        "components": [
+          "bindings/go"
+        ]
+      }
+    },
+    {
+      "number": 10144,
+      "url": "https://github.com/apache/opendal/pull/10144",
+      "state": "open",
+      "created_at": "2026-12-25T08:46:20Z",
+      "title": "fix(services/http): redact credentials in HttpConfig debug output",
+      "body_head": "# Which issue does this PR close?\n\nCloses #.\n\n# Rationale for this change\n\n`HttpConfig`'s `Debug` implementation omits `username`, `password`, and `token`, but prints `endpoint` verbatim. Because `HttpBuilder::build` logs `debug!(\"backend build started: {:?}\", self)` before validating or rejecting query parameters, any userinfo credentials or recognized credential query parameters in `endpoint` (s",
+      "files_summary": [
+        "rust/services/http/src/config.rs (+42/-1)"
+      ],
+      "files_count": 1,
+      "live_github_labels": [
+        "releases-note/fix",
+        "services/http",
+        "size:M"
+      ],
+      "pred_v27_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/http"
+        ],
+        "breaking_change": false,
+        "size": "size:M"
+      },
+      "pred_minijev_68m": {
+        "category": "fix",
+        "confidence": 0.8075084686279297,
+        "components": [
+          "services/http"
+        ]
+      }
+    }
+  ]
+}
