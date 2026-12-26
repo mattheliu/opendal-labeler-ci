@@ -59,7 +59,7 @@ def verify_isolated_inference() -> None:
 import json, platform, resource, socket, sys, time
 import numpy as np
 
-for banned in ('torch', 'transformers', 'jev_labeler', 'sklearn', 'scipy', 'joblib'):
+for banned in ('torch', 'transformers', 'tokenizers', 'jev_labeler', 'sklearn', 'scipy', 'joblib'):
     sys.modules[banned] = None
 
 def _block_net(event, args):
