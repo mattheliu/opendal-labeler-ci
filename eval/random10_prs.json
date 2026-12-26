@@ -52,6 +52,14 @@
         "components": [
           "services/webdav"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/webdav"
+        ],
+        "breaking_change": false,
+        "size": "size:M"
       }
     },
     {
@@ -85,6 +93,14 @@
         "components": [
           "services/fs"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/fs"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -120,6 +136,14 @@
         "components": [
           "bindings/swift"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/swift"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -154,6 +178,14 @@
         "components": [
           "bindings/swift"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/swift"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -195,6 +227,14 @@
         "components": [
           "bindings/java"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/java"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -227,6 +267,14 @@
         "components": [
           "services/surrealdb"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/surrealdb"
+        ],
+        "breaking_change": false,
+        "size": "size:M"
       }
     },
     {
@@ -270,6 +318,14 @@
         "components": [
           "bindings/java"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/java"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -308,6 +364,14 @@
         "components": [
           "bindings/swift"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/swift"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -343,6 +407,14 @@
         "components": [
           "bindings/go"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "feat",
+        "components": [
+          "bindings/go"
+        ],
+        "breaking_change": false,
+        "size": "size:L"
       }
     },
     {
@@ -375,6 +447,14 @@
         "components": [
           "services/http"
         ]
+      },
+      "pred_v28_ci_onnx": {
+        "category": "fix",
+        "components": [
+          "services/http"
+        ],
+        "breaking_change": false,
+        "size": "size:M"
       }
     }
   ]

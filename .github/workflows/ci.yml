@@ -1,0 +1,50 @@
+name: Verify x86_64 ubuntu-slim CI Runtime
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ubuntu-slim:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inspect runner CPU architecture & memory
+        run: |
+          uname -a
+          lscpu | grep -E "Model name|Architecture|CPU\(s\)|Flags" || true
+          free -h || true
+
+      - name: Install minimal runtime deps (zero torch / transformers / sklearn)
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Download v2.0.0 offline bundle from GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v2.0.0 -p "OpenDAL-V28-ci-onnx.zip" --clobber
+          ls -lh OpenDAL-V28-ci-onnx.zip
+
+      - name: Run strict offline poisoned-import & adapter verification
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          VECLIB_MAXIMUM_THREADS: "1"
+          NUMEXPR_NUM_THREADS: "1"
+          TOKENIZERS_PARALLELISM: "false"
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          PYTHONHASHSEED: "17"
+        run: python verify_release.py

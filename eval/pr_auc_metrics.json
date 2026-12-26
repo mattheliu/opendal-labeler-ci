@@ -1,22 +1,22 @@
 {
   "pr_category": {
     "history503_n": 377,
-    "history503_ap": 0.8695,
+    "history503_ap": 0.8422,
     "recent196_n": 132,
-    "recent196_ap": 0.9233,
-    "v27_recent_acc": 0.9621,
+    "recent196_ap": 0.8975,
+    "v28_recent_acc": 0.9545,
     "qwen_recent_acc": 0.9621,
-    "v27_hist_acc": 0.9655,
+    "v28_hist_acc": 0.9629,
     "qwen_hist_acc": 0.9576
   },
   "issue_components": {
     "history503_n": 123,
-    "history503_ap": 0.7582,
+    "history503_ap": 0.6603,
     "recent196_n": 64,
-    "recent196_ap": 0.8035,
+    "recent196_ap": 0.6791,
     "extra28_n": 28,
-    "extra28_ap": 0.6576,
-    "v27_recent_prf1": [
+    "extra28_ap": 0.757,
+    "v28_recent_prf1": [
       0.973,
       0.9351,
       0.9536
@@ -26,7 +26,7 @@
       0.9481,
       0.9605
     ],
-    "v27_hist_prf1": [
+    "v28_hist_prf1": [
       0.8943,
       0.8429,
       0.8679
@@ -41,12 +41,11 @@
     "history503_n": 380,
     "history503_pos": 31,
     "ci_onnx_hist_ap": 0.7707,
-    "brk3b_hist_ap": 0.7072,
     "extra72_n": 72,
     "extra72_pos": 24,
     "ci_onnx_extra72_ap": 0.9187,
     "brk3b_extra72_ap": 0.9662,
-    "v27_hist_op": [
+    "v28_hist_op": [
       0.9565,
       0.7097,
       "TP=22/31 FP=1"
