@@ -136,7 +136,11 @@ print(json.dumps({{
         for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
             env[k] = "1"
         env.update(PYTHONHASHSEED="17", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
-        p = subprocess.run([sys.executable, "-B", "-s", "-P", "-c", code], input=inp_str, text=True, capture_output=True, cwd=tmp, env=env, check=True)
+        p = subprocess.run([sys.executable, "-B", "-P", "-c", code], input=inp_str, text=True, capture_output=True, cwd=tmp, env=env)
+        if p.returncode != 0:
+            print("SUBPROCESS STDOUT:\n" + p.stdout, file=sys.stderr)
+            print("SUBPROCESS STDERR:\n" + p.stderr, file=sys.stderr)
+            raise subprocess.CalledProcessError(p.returncode, p.args, output=p.stdout, stderr=p.stderr)
         res = json.loads(p.stdout.strip())
         outs = res["outs"]
         assert outs[0]["category"] == "feat" and set(outs[0]["components"]) == {"bindings/zig", "core"}, f"Sample 0 failed: {outs[0]}"
